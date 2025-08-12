@@ -1,1 +1,13 @@
-spring.application.name=jpa-study
+spring:
+  application:
+    name: jpa-study
+  datasource:
+    url: jdbc:mysql://192.168.200.157:3306/jpa_study?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8&serverTimezone=UTC
+    username: root
+    password: mysql_NhNbcG
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # 自动更新表结构
+    show-sql: true # 显示SQL语句
+    database-platform: org.hibernate.dialect.MySQL8Dialect # MySQL数据库方言

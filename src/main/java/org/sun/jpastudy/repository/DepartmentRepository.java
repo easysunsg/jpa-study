@@ -1,4 +1,17 @@
 package org.sun.jpastudy.repository;
 
-public class DepartmentRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import org.sun.jpastudy.entity.Department;
+
+import java.util.List;
+
+@Repository
+public interface DepartmentRepository extends JpaRepository<Department, Long> {
+  List<Department> findByNameContaining(String name);
+
+  @Query("SELECT d FROM Department d LEFT JOIN FETCH d.employees WHERE d.id = :id")
+  Department findDepartmentWithEmployees(@Param("id") Long id);
 }
